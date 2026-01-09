@@ -1,0 +1,75 @@
+---
+title: "Análisis Exploratorio de Vehículos"
+author: "Virginia Bermejo"
+date: "2026-01-09"
+output:
+  html_document:
+    theme: readable
+    toc: true
+    toc_depth: 3
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+# Configuración global de los bloques de código
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+# Carga de librerías necesarias
+library(tidyverse)
+library(kableExtra)
+library(DT)
+```
+# Introducción
+El objetivo de este documento es realizar un análisis exploratorio del conjunto de datos mtcars, el cual contiene información sobre el diseño y el rendimiento de 32 automóviles (modelos 1973-74). Buscamos identificar cómo influyen características mecánicas como el peso o el número de cilindros en la eficiencia del combustible.
+
+En este informe abordaremos los siguientes puntos clave:
+
+  1. Visualización de datos mediante tablas estáticas e interactivas.
+
+  2. Distribución de variables principales como el consumo (millas por galón).
+
+  3. Análisis de correlación entre el peso del vehículo y su potencia.
+  
+# Análisis de datos
+En esta sección exploramos la estructura del dataset y visualizamos las relaciones entre sus variables más significativas.
+
+## Visualización General
+A continuación, se presenta una tabla estática con las primeras 6 filas del conjunto de datos para observar la estructura inicial de las variables.
+
+```{r}
+# Tabla estática con kable
+head(mtcars) %>%
+  kbl(caption = "Primeras filas del dataset mtcars (Tabla Estática)") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"))
+```
+## Exploración Interactiva
+Para una revisión más exhaustiva de los 32 modelos, utilizamos una tabla interactiva que permite filtrar y buscar datos específicos.
+```{r}
+# Tabla interactiva con DT
+datatable(mtcars, 
+          options = list(pageLength = 5),
+          caption = "Explorador completo de datos mtcars (Tabla Interactiva)")
+```
+## Visualización Gráfica
+Uno de los factores más importantes en el rendimiento es la relación entre el Peso (wt) y el Consumo (mpg). El siguiente gráfico de dispersión ilustra esta tendencia.
+
+```{r}
+# Gráfico generado con R (ggplot2)
+ggplot(mtcars, aes(x = wt, y = mpg, color = factor(cyl))) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed") +
+  labs(title = "Relación entre Peso y Consumo de Combustible",
+       x = "Peso (1000 lbs)",
+       y = "Millas por Galón (MPG)",
+       color = "Cilindros") +
+  theme_minimal()
+```
+
+# Conclusiones
+Tras el análisis realizado, podemos destacar los siguientes hallazgos:
+
+ 1. Existe una correlación negativa clara entre el peso del vehículo y su eficiencia: a mayor peso, menor es el  número de millas por galón.
+
+ 2. Los vehículos con menos cilindros (4) tienden a ser significativamente más ligeros y eficientes que         aquellos con motores de 8 cilindros.
+
+ 3. El uso de herramientas de visualización como kable y DT facilita enormemente la interpretación de datos     estructurados antes de proceder con modelos estadísticos.
