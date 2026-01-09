@@ -20,9 +20,9 @@ library(kableExtra)
 library(DT)
 ```
 # Introducción
-El objetivo de este documento es realizar un análisis exploratorio del conjunto de datos mtcars, el cual contiene información sobre el diseño y el rendimiento de 32 automóviles (modelos 1973-74). Buscamos identificar cómo influyen características mecánicas como el peso o el número de cilindros en la eficiencia del combustible.
+El objetivo de este documento es realizar un **análisis exploratorio del conjunto de datos mtcars**, el cual contiene información sobre el **diseño y el rendimiento** de 32 automóviles (modelos 1973-74). Buscamos identificar cómo influyen características mecánicas como el peso o el número de cilindros en la eficiencia del combustible.
 
-En este informe abordaremos los siguientes puntos clave:
+En este informe abordaremos los siguientes **puntos clave**:
 
   1. Visualización de datos mediante tablas estáticas e interactivas.
 
